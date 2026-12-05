@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
-import { KOSH_APP_URL } from "@/lib/links";
+import { appLink } from "@/lib/links";
 
 /* ── WHY KOSH: the things people buy Kosh for ─────────────────────────────
    Each line is a feature that is live in the app today (checked 26 Nov
@@ -10,37 +10,37 @@ const EDGES = [
   {
     t: "Trade like the pros",
     p: "Get ৳10,00,000 to invest and trade with, on real, live prices. Make your first mistakes here, not with your salary.",
-    href: `${KOSH_APP_URL}/portfolio`,
+    href: appLink("/portfolio", "why-kosh"),
     cta: "Open practice trading",
   },
   {
     t: "We do the hard work for you",
     p: "Our AI reads the filings and the news every day. A person checks the numbers. You get the short version in your feed.",
-    href: KOSH_APP_URL,
+    href: appLink("/", "why-kosh"),
     cta: "See the feed",
   },
   {
     t: "Every option in one place",
     p: "Savings, Sanchayapatra, gold, funds, DSE and global stocks, side by side. Nobody pays to be listed.",
-    href: KOSH_APP_URL,
+    href: appLink("/", "why-kosh"),
     cta: "Browse options",
   },
   {
     t: "Check an offer in ten seconds",
     p: "Saw an investment online? Screenshot it. Kosh tells you what it really pays and what it leaves out.",
-    href: `${KOSH_APP_URL}/analyse`,
+    href: appLink("/analyse", "why-kosh"),
     cta: "Check an offer",
   },
   {
     t: "See what you'd really earn",
     p: "Fund returns after fees, over five years, three and one. Not the rate on the poster.",
-    href: `${KOSH_APP_URL}/tools`,
+    href: appLink("/tools", "why-kosh"),
     cta: "Open the fund screener",
   },
   {
     t: "Halal filter built in",
     p: "Screen funds for Shariah compliance in one tap, then compare their real returns side by side.",
-    href: `${KOSH_APP_URL}/tools`,
+    href: appLink("/tools", "why-kosh"),
     cta: "Try the filter",
   },
 ];
@@ -91,7 +91,7 @@ const LESSONS = UNITS.reduce((a, u) => a + u.l, 0); // 61
 const UnitCard = ({ u, hidden }: { u: (typeof UNITS)[number]; hidden?: boolean }) => (
   <a
     className="unit"
-    href={`${KOSH_APP_URL}/learn`}
+    href={appLink("/learn", "learn-paths")}
     aria-hidden={hidden || undefined}
     tabIndex={hidden ? -1 : undefined}
   >
@@ -197,8 +197,8 @@ export const LearnPaths = () => {
         </div>
       </div>
       <div className="wrap learnpath__ctas" data-reveal="fade">
-        <a className="btn btn-primary" href={`${KOSH_APP_URL}/learn`}>Start unit 1 free</a>
-        <a className="btn btn-glass" href={`${KOSH_APP_URL}/check`}>Not sure where to start? 1-min check</a>
+        <a className="btn btn-primary" href={appLink("/learn", "learn-paths")}>Start unit 1 free</a>
+        <a className="btn btn-glass" href={appLink("/check", "learn-paths")}>Not sure where to start? 1-min check</a>
       </div>
     </section>
   );

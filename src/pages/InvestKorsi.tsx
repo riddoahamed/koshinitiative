@@ -3,7 +3,7 @@ import { useLang, LangToggle, bnNum } from "@/v2/i18n";
 import { ikStrings } from "@/v2/ikStrings";
 import { ArrowRight, PenLine, ShieldCheck, Compass } from "lucide-react";
 import PageShell from "@/v2/PageShell";
-import { KOSH_APP_URL } from "@/lib/links";
+import { appLink } from "@/lib/links";
 import Starfield from "@/v2/Starfield";
 import PlatformLogo from "@/v2/PlatformLogo";
 import PerpetualPoll from "@/v2/vote/PerpetualPoll";
@@ -51,7 +51,7 @@ import {
    sentiment is bad. `amount_total` includes money that came back perfectly
    fine, and that distinction is defamatory to get wrong, not cosmetic. */
 
-const APP_IK = `${KOSH_APP_URL}/investkorsi`;
+const ik = (p = "") => appLink(`/investkorsi${p}`, "investkorsi");
 
 function Stat({ figure, label }: { figure: string; label: string }) {
   return (
@@ -177,10 +177,10 @@ export default function InvestKorsiPage() {
           </div>
 
           <div className="ikp__cta" data-reveal>
-            <a className="btn btn-primary" href={APP_IK}>
+            <a className="btn btn-primary" href={ik()}>
               <PenLine size={16} strokeWidth={2.2} /> {T.ctaAdd}
             </a>
-            <a className="btn btn-glass" href={APP_IK}>
+            <a className="btn btn-glass" href={ik()}>
               {T.ctaRead} <ArrowRight size={16} strokeWidth={2.4} />
             </a>
           </div>
@@ -332,7 +332,7 @@ export default function InvestKorsiPage() {
             <ol className="ikp__reg" data-stagger="60">
               {active.map((p, i) => (
                 <li key={p.id} data-reveal="fade">
-                  <a href={`${APP_IK}/${p.slug}`}>
+                  <a href={ik(`/${p.slug}`)}>
                     <span className="ikp__reg-n">{String(i + 1).padStart(2, "0")}</span>
                     <PlatformLogo domain={p.domain} name={p.name} size={26} />
                     <span className="ikp__reg-main">
@@ -388,7 +388,7 @@ export default function InvestKorsiPage() {
               </p>
               <div className="ikp__quiet-list">
                 {quiet.map((p) => (
-                  <a key={p.id} href={`${APP_IK}/${p.slug}`}>
+                  <a key={p.id} href={ik(`/${p.slug}`)}>
                     <PlatformLogo domain={p.domain} name={p.name} size={22} />
                     {p.name}
                   </a>
@@ -406,7 +406,7 @@ export default function InvestKorsiPage() {
               Any platform, firm, brokerage, collective or Facebook group can be
               added &mdash; and it is listed the moment you add it.
             </p>
-            <a className="btn btn-glass" href={`${APP_IK}?add=1`}>
+            <a className="btn btn-glass" href={ik("?add=1")}>
               Add a platform <ArrowRight size={14} strokeWidth={2.6} />
             </a>
           </div>
@@ -424,7 +424,7 @@ export default function InvestKorsiPage() {
           </p>
 
           <div className="ikp__steps" data-stagger="110">
-            <a className="ikp__step glass" href={`${KOSH_APP_URL}/learn`} data-reveal="fade">
+            <a className="ikp__step glass" href={appLink("/learn", "investkorsi")} data-reveal="fade">
               <ShieldCheck size={22} strokeWidth={1.7} />
               <b>Learn to spot it yourself</b>
               <p>
@@ -436,7 +436,7 @@ export default function InvestKorsiPage() {
               </span>
             </a>
 
-            <a className="ikp__step glass" href={`${KOSH_APP_URL}/invest`} data-reveal="fade">
+            <a className="ikp__step glass" href={appLink("/invest", "investkorsi")} data-reveal="fade">
               <Compass size={22} strokeWidth={1.7} />
               <b>Then find what is worth it</b>
               <p>

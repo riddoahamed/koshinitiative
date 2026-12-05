@@ -1,3 +1,4 @@
+import { appLink } from "@/lib/links";
 /* ── Posts ────────────────────────────────────────────────────────────────────
    Two sources, one library:
 
@@ -157,7 +158,7 @@ export const LOCAL_POSTS: Post[] = [
     readMins: 12,
     allowHtml: true,
     lesson: {
-      href: "https://app.koshfinance.com/module/z6-7",
+      href: appLink("/module/z6-7", "blog"),
       label: "Your first share doesn't have to be a Dhaka one",
       note: "The same ladder as a 14-minute lesson, with the checks, the ordering game and a quiz that will catch you out on the W-8BEN.",
     },
@@ -235,7 +236,7 @@ export const LOCAL_POSTS: Post[] = [
     readMins: 16,
     allowHtml: true,
     lesson: {
-      href: "https://app.koshfinance.com/module/z6-8",
+      href: appLink("/module/z6-8", "blog"),
       label: "Reading an American company: signal, noise and what the numbers mean",
       note: "The research method as a 16-minute lesson, with a signal-or-noise game and a quiz on the numbers that trip people up.",
     },

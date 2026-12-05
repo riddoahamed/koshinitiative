@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, GraduationCap, Landmark, BarChart3, Download } from "lucide-react";
-import { KOSH_APP_URL, KOSH_DOWNLOAD_URL, KOSH_WAITLIST_EMAIL_URL } from "@/lib/links";
+import { KOSH_DOWNLOAD_URL, appLink } from "@/lib/links";
+import { AppLink } from "./AppLink";
 import { AndroidGlyph } from "./AndroidGlyph";
 import { MAIL, mailto, VP_SHORT } from "./copy";
 import { setScrollLock } from "./scrollLock";
@@ -202,7 +203,7 @@ export const FootV2 = () => (
           unit things grow from.
         </p>
         <div className="foot__qr">
-          <QrCode value={KOSH_APP_URL} size={104} />
+          <QrCode value={appLink("/", "footer-qr")} size={104} />
           <div>
             <b>Scan to open the beta</b>
             <span>app.koshfinance.com</span>
@@ -232,7 +233,7 @@ export const FootV2 = () => (
       <div>
         <h4>Offerings</h4>
         <ul>
-          <li><a href={KOSH_APP_URL}>The Kosh app</a></li>
+          <li><AppLink to="/auth?signup=1" from="footer">The Kosh app</AppLink></li>
           <li><a href={KOSH_DOWNLOAD_URL}>Get the Android app</a></li>
           <li><a href="/bd/offerings/courses">Kosh Courses</a></li>
           <li><a href="/bd/offerings/live">Kosh Live Rooms</a></li>
@@ -250,7 +251,7 @@ export const FootV2 = () => (
           <li><a href="/about#inclusion">Impact &amp; inclusion</a></li>
           <li><a href="/bd/feedback">What people are asking for</a></li>
           <li><a href="/about#join">Join us</a></li>
-          <li><a href={KOSH_WAITLIST_EMAIL_URL}>Join the waitlist</a></li>
+          <li><AppLink to="/courses" from="footer-waitlist">Join the waitlist</AppLink></li>
           <li><a href="/global">Kosh Global</a></li>
           <li><a href={`mailto:${MAIL}`}>Contact</a></li>
         </ul>
@@ -344,7 +345,7 @@ const TOOLS_LOOKUP: NavItem[] = [
   { label: "FDR rates, every bank", href: "/bd/fdr-rates", note: "Updated monthly, with the tax and the fine print" },
   /* The real thing, not a section about it: the app's Discover feed is
      browsable as a guest, which is what puts it in this group at all. */
-  { label: "Discover investment options", href: `${KOSH_APP_URL}/invest`, note: "Savings, funds, gold, DSE. Browse as a guest" },
+  { label: "Discover investment options", href: appLink("/invest", "nav"), note: "Savings, funds, gold, DSE. Browse as a guest" },
   { label: "InvestKorsi", href: "/bd/investkorsi", note: "What actually happened to people's money" },
   { label: "Kosh Live", href: "/bd/vote", note: "Run a live room" },
 ];
@@ -595,7 +596,7 @@ export const NavV2 = ({ pinned = false }: { pinned?: boolean }) => {
             <Download className="nav__dl-arrow" size={14} strokeWidth={2.6} aria-hidden />
             <span>Get the app</span>
           </a>
-          <a className="btn btn-primary" href={KOSH_APP_URL}>Try Kosh</a>
+          <AppLink className="btn btn-primary" to="/auth?signup=1" from="nav">Try Kosh</AppLink>
           <button
             className={`nav__burger${sheet ? " x" : ""}`}
             aria-label={sheet ? "Close menu" : "Open menu"}
@@ -645,7 +646,7 @@ export const NavV2 = ({ pinned = false }: { pinned?: boolean }) => {
               ))}
             </div>
           ))}
-          <a className="sheet__app" href={KOSH_APP_URL}>Try Kosh &rarr;</a>
+          <AppLink className="sheet__app" to="/auth?signup=1" from="nav-menu">Try Kosh &rarr;</AppLink>
           <a className="sheet__dl" href={KOSH_DOWNLOAD_URL} onClick={() => setSheet(false)}>
             <AndroidGlyph size={16} /> Get the Android app
           </a>
