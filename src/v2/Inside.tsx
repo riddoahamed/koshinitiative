@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { KOSH_APP_URL, KOSH_DOWNLOAD_URL } from "@/lib/links";
-import { AndroidGlyph } from "@/v2/AndroidGlyph";
+import { AppLink } from "./AppLink";
 import { ArrowRight } from "lucide-react";
 
 /* ── Inside Kosh ──────────────────────────────────────────────────────────────
@@ -181,12 +180,10 @@ export const Inside = () => (
       </div>
 
       <div className="inside__cta" data-reveal="fade">
-        <a className="btn btn-primary" href={KOSH_APP_URL} target="_blank" rel="noreferrer">
-          Try Kosh <ArrowRight size={16} strokeWidth={2.4} />
-        </a>
-        <a className="btn btn-glass" href={KOSH_DOWNLOAD_URL} target="_blank" rel="noreferrer">
-          <AndroidGlyph size={17} /> Get the Android app
-        </a>
+        <AppLink className="btn btn-primary" to="/auth?signup=1" from="inside" target="_blank" rel="noreferrer">
+          Start free <ArrowRight size={16} strokeWidth={2.4} />
+        </AppLink>
+        <a className="btn btn-glass" href="/bd/offerings/courses">See courses</a>
         <p>
           <span className="dot" /> in beta · explore as a guest · sign up and get
           3 months of Kosh Plus free, no card needed

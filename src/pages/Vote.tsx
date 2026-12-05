@@ -6,7 +6,7 @@ import TrailGame from "@/v2/vote/TrailGame";
 import { OPTIONS, optionById, profileFor } from "@/v2/vote/data";
 import { castVote, fetchTally, fetchPollTotals, liveReady } from "@/v2/vote/live";
 import { useWallet, taka, START_BALANCE } from "@/v2/vote/wallet";
-import { KOSH_APP_URL } from "@/lib/links";
+import { appLink } from "@/lib/links";
 import { applySeo } from "@/lib/seo";
 import { PAGE_META } from "@/v2/pageMeta";
 import "@/v2/v2.css";
@@ -159,8 +159,8 @@ const Vote = () => {
             </button>
           ))}
         </nav>
-        <a className="btn btn-primary live__cta" href={KOSH_APP_URL}>
-          Open the app
+        <a className="btn btn-primary live__cta" href={appLink("/auth?signup=1", "live")}>
+          Start free
         </a>
       </header>
 
@@ -492,7 +492,7 @@ const Vote = () => {
               </div>
               <a
                 className="btn btn-primary"
-                href={`${KOSH_APP_URL}/?paper=${Math.round(wallet.balance)}&from=live`}
+                href={appLink(`/?paper=${Math.round(wallet.balance)}&from=live`, "live-wallet")}
               >
                 Take {taka(wallet.balance)} into Kosh and invest it properly
               </a>

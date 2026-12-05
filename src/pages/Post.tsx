@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import PageShell from "@/v2/PageShell";
 import { loadPost } from "@/v2/postsApi";
 import { CATEGORY_LABEL, SOURCE_LABEL, type Post as TPost } from "@/v2/posts";
-import { KOSH_APP_URL } from "@/lib/links";
+import { appLink } from "@/lib/links";
 
 /* ── /blog/:slug ──────────────────────────────────────────────────────────────
    One article. Local posts may carry inline HTML because we wrote them;
@@ -228,8 +228,8 @@ const Post = () => {
                   Bangladeshi products, and the games. Free to start.
                 </p>
                 <div className="page-cta__row">
-                  <a className="btn btn-primary" href={KOSH_APP_URL} target="_blank" rel="noreferrer">
-                    Try Kosh <ArrowRight size={16} strokeWidth={2.4} />
+                  <a className="btn btn-primary" href={appLink("/auth?signup=1", "blog-post")} target="_blank" rel="noreferrer">
+                    Start free <ArrowRight size={16} strokeWidth={2.4} />
                   </a>
                   <a className="btn btn-glass" href="/bd/start">See the starting path</a>
                 </div>

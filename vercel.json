@@ -1,6 +1,51 @@
 {
   "redirects": [
     {
+      "source": "/go/gold",
+      "destination": "https://app.koshfinance.com/invest?utm_source=instagram&utm_medium=reel&utm_campaign=gold",
+      "statusCode": 307
+    },
+    {
+      "source": "/go/time-machine",
+      "destination": "https://app.koshfinance.com/lab/time-machine?utm_source=instagram&utm_medium=reel&utm_campaign=time-machine",
+      "statusCode": 307
+    },
+    {
+      "source": "/go/funds",
+      "destination": "https://app.koshfinance.com/markets?utm_source=instagram&utm_medium=reel&utm_campaign=funds",
+      "statusCode": 307
+    },
+    {
+      "source": "/go/learn",
+      "destination": "https://app.koshfinance.com/learn?utm_source=instagram&utm_medium=reel&utm_campaign=learn",
+      "statusCode": 307
+    },
+    {
+      "source": "/go/courses",
+      "destination": "https://app.koshfinance.com/courses?utm_source=instagram&utm_medium=reel&utm_campaign=courses",
+      "statusCode": 307
+    },
+    {
+      "source": "/go/plus",
+      "destination": "https://app.koshfinance.com/plus?utm_source=instagram&utm_medium=reel&utm_campaign=plus",
+      "statusCode": 307
+    },
+    {
+      "source": "/go/start",
+      "destination": "https://app.koshfinance.com/auth?signup=1&utm_source=instagram&utm_medium=reel&utm_campaign=start",
+      "statusCode": 307
+    },
+    {
+      "source": "/go/fdr",
+      "destination": "https://app.koshfinance.com/bank-rates?utm_source=instagram&utm_medium=reel&utm_campaign=fdr",
+      "statusCode": 307
+    },
+    {
+      "source": "/go/scam",
+      "destination": "https://app.koshfinance.com/scam-spotter?utm_source=instagram&utm_medium=reel&utm_campaign=scam",
+      "statusCode": 307
+    },
+    {
       "source": "/rsvp",
       "destination": "https://koshfinance.com/bd/rsvp",
       "statusCode": 301

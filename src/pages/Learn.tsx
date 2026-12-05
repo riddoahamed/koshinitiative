@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Plus } from "lucide-react";
 import PageShell from "@/v2/PageShell";
 import { LESSONS } from "@/v2/lessons";
-import { KOSH_APP_URL } from "@/lib/links";
+import { appLink } from "@/lib/links";
 
 /* ── /learn ───────────────────────────────────────────────────────────────────
    Six lessons, readable right here. No account, no email wall, no "sign up to
@@ -127,8 +127,8 @@ const Learn = () => {
               knows Bangladeshi products, and the games. Free.
             </p>
             <div className="page-cta__row">
-              <a className="btn btn-primary" href={KOSH_APP_URL} target="_blank" rel="noreferrer">
-                Try Kosh <ArrowRight size={16} strokeWidth={2.4} />
+              <a className="btn btn-primary" href={appLink("/auth?signup=1", "learn")} target="_blank" rel="noreferrer">
+                Start free <ArrowRight size={16} strokeWidth={2.4} />
               </a>
               <a className="btn btn-glass" href="/bd/quiz">What kind of investor am I?</a>
             </div>

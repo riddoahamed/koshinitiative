@@ -1,3 +1,4 @@
+import { appLink } from "@/lib/links";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
@@ -9,7 +10,7 @@ import { ArrowRight } from "lucide-react";
 //
 // Posters are the same ones the app uses: one visual identity across both.
 
-const APP = "https://app.koshfinance.com";
+
 
 interface Game {
   title: string;
@@ -27,7 +28,7 @@ const GAMES: Game[] = [
     sub: "জমির খেলা, জ্ঞানের খেলা",
     blurb: "Buy Dhaka property, survive registration, নামজারি and taxes, and learn why the paperwork is the investment.",
     image: "/games/monerpoly.webp",
-    href: `${APP}/estate`,
+    href: appLink("/estate", "games"),
     external: true,
   },
   {
@@ -35,7 +36,7 @@ const GAMES: Game[] = [
     sub: "Level up your money game",
     blurb: "A retro RPG about money, scams and the manipulation you'll actually meet in Bangladesh.",
     image: "/games/kosh-quest.webp",
-    href: `${APP}/scam-spotter/quest`,
+    href: appLink("/scam-spotter/quest", "games"),
     external: true,
   },
   {
@@ -43,7 +44,7 @@ const GAMES: Game[] = [
     sub: "Bandar City · season one",
     blurb: "A full 3D city. Drive it, trade the DSE, buy property, run the story. Investing as an open world.",
     image: "/games/grand-trade-auto.webp",
-    href: `${APP}/gtm`,
+    href: appLink("/gtm", "games"),
     external: true,
   },
 ];
@@ -132,7 +133,7 @@ export const Funance = () => {
             Also in the arcade: Candle Quest · Kalo Taka · Hot or Catfish ·
             Which Investor Are You? · The Ledger Trail · IPO Launch · Scam Spotter
           </p>
-          <a href={`${APP}/play`} target="_blank" rel="noopener noreferrer" className="games__btn">
+          <a href={appLink("/play", "games")} target="_blank" rel="noopener noreferrer" className="games__btn">
             Open the arcade <ArrowRight size={16} strokeWidth={2.4} />
           </a>
           <p className="games__note">

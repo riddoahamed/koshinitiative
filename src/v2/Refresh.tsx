@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { KOSH_APP_URL } from "@/lib/links";
+import { appLink } from "@/lib/links";
+import { AppLink } from "./AppLink";
 import { PLUS_TRIAL } from "./copy";
 
 /* ── Nov 2026 refresh pieces ──────────────────────────────────────────────
@@ -58,7 +59,7 @@ export const Mission = ({ story = true }: { story?: boolean }) => (
         </li>
       </ol>
       <div className="mission__ctas" data-reveal="fade">
-        <a className="btn btn-primary" href={KOSH_APP_URL}>Explore the app free</a>
+        <AppLink className="btn btn-primary" to="/auth?signup=1" from="mission">Start free</AppLink>
         {story && <a className="btn btn-glass" href="/about">Read our story</a>}
       </div>
       <p className="mission__trial" data-reveal="fade">{PLUS_TRIAL}</p>
@@ -79,9 +80,8 @@ export const StickyCta = () => {
     return () => window.removeEventListener("scroll", fn);
   }, []);
   return (
-    <a className={`sticky-cta${on ? " on" : ""}`} href={KOSH_APP_URL} aria-hidden={!on} tabIndex={on ? 0 : -1}>
-      Explore the app free <ArrowRight size={16} strokeWidth={2.4} />
-      <small>no sign-up</small>
+    <a className={`sticky-cta${on ? " on" : ""}`} href={appLink("/auth?signup=1", "sticky")} aria-hidden={!on} tabIndex={on ? 0 : -1}>
+      Start free <ArrowRight size={16} strokeWidth={2.4} />
     </a>
   );
 };

@@ -1,0 +1,132 @@
+/* Dawn hero. Placeholders are plain CSS; painted layers replace them via layers.ts. */
+.dawnWrap { height: 230vh; position: relative; }
+.dawn { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #f6e3d6; }
+.dawn__stage { position: absolute; inset: 0; will-change: transform; }
+
+.dawn__layer { position: absolute; inset: -3%; pointer-events: none; will-change: transform; }
+.dawn__layer img { width: 100%; height: 100%; object-fit: cover; }
+
+/* placeholders */
+.dawn__layer--sky { background: linear-gradient(180deg, #e9cfd6 0%, #f5d4c2 38%, #f8e6d6 62%, #f7f1e8 100%); }
+.dawn__layer--sun::before {
+  content: ""; position: absolute; left: 70%; top: 40%; width: 7vmin; height: 7vmin; border-radius: 50%;
+  background: radial-gradient(circle, #fff6e4 0%, #f7c9a4 60%, transparent 72%);
+  box-shadow: 0 0 80px 30px rgba(247, 201, 164, 0.55);
+  animation: dawn-rise 14s ease-out both;
+}
+.dawn__layer--farbank::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 47%; height: 9%;
+  background:
+    radial-gradient(28px 22px at 12% 100%, #9bb19a 98%, transparent) ,
+    radial-gradient(40px 30px at 30% 100%, #9bb19a 98%, transparent),
+    radial-gradient(36px 26px at 54% 100%, #9bb19a 98%, transparent),
+    radial-gradient(44px 34px at 78% 100%, #9bb19a 98%, transparent),
+    linear-gradient(transparent 55%, #9bb19a 55%);
+  opacity: 0.75; filter: blur(0.6px);
+}
+.dawn__layer--water::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 55%; bottom: 0;
+  background:
+    radial-gradient(60px 260px at 71% 0%, rgba(255, 236, 214, 0.75), transparent 70%),
+    linear-gradient(180deg, #ecd3c8 0%, #dcd3cc 60%, #cfd2c9 100%);
+  animation: dawn-shimmer 7s ease-in-out infinite alternate;
+}
+.dawn__layer--nearbank::before {
+  content: ""; position: absolute; right: -4%; bottom: -2%; width: 74%; height: 30%;
+  border-radius: 55% 45% 0 0 / 70% 60% 0 0;
+  background: linear-gradient(180deg, #a69476 0%, #8b7a5d 100%);
+}
+.dawn__layer--cub, .dawn__layer--front { display: none; }
+.dawn__layer--cub:has(img), .dawn__layer--front:has(img) { display: block; }
+
+/* the desk and computer */
+.dawn__desk {
+  position: absolute; left: 66%; bottom: 13%; transform: translateX(-50%);
+  width: clamp(240px, 30vw, 440px); aspect-ratio: 1 / 0.86;
+}
+.dawn__desk::after { /* desk top */
+  content: ""; position: absolute; left: -12%; right: -12%; bottom: 0; height: 9%;
+  background: linear-gradient(#9c6b45, #7c5233); border-radius: 4px;
+  box-shadow: 0 18px 30px -10px rgba(60, 35, 20, 0.45);
+}
+.dawn__crt {
+  position: absolute; left: 6%; right: 6%; bottom: 9%; height: 82%;
+  background: linear-gradient(160deg, #efe6d2, #d8ccb2); border-radius: 14px 14px 8px 8px;
+  box-shadow: inset -6px -8px 0 rgba(0, 0, 0, 0.06), 0 10px 24px rgba(70, 50, 30, 0.25);
+}
+.dawn__glass {
+  position: absolute; left: 10%; right: 10%; top: 9%; height: 66%;
+  border-radius: 12px / 16px; background: radial-gradient(ellipse at 50% 45%, #10221a 0%, #050a07 85%);
+  box-shadow: inset 0 0 0 6px #c9bea6, inset 0 0 30px rgba(0, 0, 0, 0.8);
+  color: var(--phos, #62f584); font-family: var(--font-px); display: grid; place-items: center;
+  padding: 10% 8%; text-align: center; overflow: hidden; transition: box-shadow 0.2s;
+}
+.dawn__glass::after { /* scanlines */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+.dawn__glass.is-hot { box-shadow: inset 0 0 0 6px #c9bea6, inset 0 0 40px rgba(98, 245, 132, 0.45); }
+.dawn__glass.is-boot { animation: dawn-flash 0.9s ease-out; }
+.dawn__screen-idle, .dawn__screen-boot { font-size: clamp(11px, 1.2vw, 16px); letter-spacing: 0.06em; text-shadow: 0 0 8px rgba(98, 245, 132, 0.6); }
+.dawn__cursor { display: inline-block; width: 0.6em; height: 1em; background: currentColor; vertical-align: -0.15em; animation: dawn-blink 1s steps(1) infinite; }
+.dawn__screen-menu { display: grid; gap: 8px; width: 100%; position: relative; z-index: 1; }
+.dawn__crt-btn {
+  display: block; padding: 0.65em 0.6em; border: 1px solid currentColor; border-radius: 6px;
+  font-family: var(--font-px); font-size: clamp(11px, 1.05vw, 15px); color: inherit; text-shadow: 0 0 8px rgba(98, 245, 132, 0.6);
+}
+.dawn__crt-btn--go { background: var(--phos, #62f584); color: #06140b; text-shadow: none; }
+.dawn__crt-btn:hover { filter: brightness(1.15); }
+.dawn__screen-menu--list { text-align: left; gap: 4px; }
+.dawn__crt-link { font-size: clamp(11px, 1.05vw, 15px); color: inherit; }
+.dawn__crt-link:hover { text-decoration: underline; }
+.dawn__slot { position: absolute; left: 30%; right: 30%; bottom: 9%; height: 3.5%; border-radius: 3px; background: #6e6352; }
+
+.dawn__taka {
+  position: absolute; right: -16%; bottom: 7%; width: 34%; aspect-ratio: 3 / 2;
+  cursor: grab; touch-action: none; filter: drop-shadow(0 8px 10px rgba(60, 40, 20, 0.3));
+  animation: dawn-wobble 2.6s ease-in-out 1.2s infinite;
+}
+.dawn__taka.is-held { cursor: grabbing; animation: none; }
+.dawn__taka.is-gone { pointer-events: none; }
+.dawn__hint {
+  position: absolute; right: -22%; bottom: -8%; font-family: var(--font-m); font-size: 12px;
+  color: rgba(20, 32, 74, 0.7); white-space: nowrap; animation: dawn-fadein 0.6s 1.6s both;
+}
+
+/* message, readable in the first frame */
+.dawn__copy {
+  position: absolute; left: clamp(20px, 6vw, 96px); top: 50%; transform: translateY(-50%);
+  max-width: min(520px, 46vw); color: var(--fg); z-index: 2;
+}
+.dawn__title { font-family: var(--font-d); font-size: clamp(42px, 5.6vw, 84px); line-height: 0.98; font-weight: 520; }
+.dawn__title em { font-style: italic; color: var(--purple); }
+.dawn__sub { margin-top: 18px; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.5; color: var(--muted); max-width: 440px; }
+.dawn__ctas { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+.dawn__fade { position: absolute; inset: 0; background: var(--bg); opacity: 0; pointer-events: none; z-index: 3; }
+
+@media (max-width: 760px) {
+  .dawn__copy { top: calc(76px + env(safe-area-inset-top)); transform: none; max-width: none; right: 20px; }
+  .dawn__title { font-size: clamp(38px, 11vw, 52px); }
+  .dawn__sub { margin-top: 12px; font-size: 15px; }
+  .dawn__ctas { margin-top: 18px; }
+  .dawn__desk { left: 46%; bottom: 7%; width: 62vw; }
+  .dawn__layer--sun::before { left: 78%; top: 52%; }
+}
+
+@keyframes dawn-rise { from { transform: translateY(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+@keyframes dawn-shimmer { from { opacity: 0.92; } to { opacity: 1; } }
+@keyframes dawn-flash { 0% { background: #062a16; } 30% { background: #b9ffd0; } 100% { background: #050a07; } }
+@keyframes dawn-blink { 50% { opacity: 0; } }
+@keyframes dawn-wobble { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-6deg); } 95% { transform: rotate(5deg); } }
+@keyframes dawn-fadein { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .dawn__layer--sun::before, .dawn__layer--water::before, .dawn__taka { animation: none; }
+}
+@media (max-width: 760px) {
+  .dawn__glass { padding: 6% 5%; }
+  .dawn__screen-menu { gap: 5px; }
+  .dawn__crt-btn, .dawn__crt-link { font-size: clamp(9px, 2.6vw, 13px); padding: 0.45em 0.4em; line-height: 1.2; }
+}
+.dawn .dawn__glass .dawn__crt-btn--go { color: #06140b; }
+.dawn .dawn__glass .dawn__crt-btn, .dawn .dawn__glass .dawn__crt-link { color: var(--phos, #62f584); font-family: var(--font-px); }
+.dawn .dawn__glass .dawn__crt-btn--go { color: #06140b; }

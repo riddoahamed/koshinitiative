@@ -3,6 +3,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HeroMachine from "@/v2/HeroMachine";
+import DawnHero from "@/v2/hero/DawnHero";
 import { Problem } from "@/v2/Sections";
 import { WhyKosh, LearnPaths } from "@/v2/Sell";
 import { FootV2, NavV2 } from "@/v2/Closing";
@@ -91,13 +92,14 @@ const Index = ({ path = "/" }: { path?: "/" | "/bd" }) => {
     <div className="v2">
       <NavV2 />
       <main>
-        <HeroMachine />
+        {/* ?hero=crt keeps the old night hero for comparison */}
+        {typeof window !== "undefined" && new URLSearchParams(window.location.search).get("hero") === "crt" ? <HeroMachine /> : <DawnHero />}
         <NumbersBar />
-        <Problem homepage />
-        <WhyKosh />
-        <LearnPaths />
-        <Inside />
         <Offer />
+        <LearnPaths />
+        <WhyKosh />
+        <Inside />
+        <Problem homepage />
         <Tools />
         <Funance />
         <Mission />

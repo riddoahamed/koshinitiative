@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import PageShell from "@/v2/PageShell";
 import { mailto } from "@/v2/copy";
+import { appLink } from "@/lib/links";
 import "./offerings.css";
 
 type Section = "courses" | "live" | "kids" | "workplace";
@@ -38,6 +39,7 @@ const courses = [
   {
     eyebrow: "Self-paced · a weekend, 2 weeks or 4 weeks",
     title: "Money, on purpose",
+    slug: "money-on-purpose",
     icon: BookOpen,
     note: "Personal finance in Bangladesh: tax, rent vs buy, home loans, debt, insurance, retirement, zakat and family money.",
     points: ["File your tax return", "Plan rent vs buy and compare home loans", "Plan retirement, PF and pension; work out zakat"],
@@ -45,6 +47,7 @@ const courses = [
   {
     eyebrow: "Self-paced · 2 or 4 weeks",
     title: "Investing, clearly",
+    slug: "investing-clearly",
     icon: GraduationCap,
     note: "Build a portfolio and avoid the traps: funds, SIPs, risk you can live with, rebalancing, and checking any platform.",
     points: ["Design a portfolio for your horizon", "Choose and compare funds, and set up a SIP", "Check any platform in ten minutes"],
@@ -52,6 +55,7 @@ const courses = [
   {
     eyebrow: "Self-paced · 2 or 4 weeks",
     title: "Market sense",
+    slug: "market-sense",
     icon: Landmark,
     note: "The DSE, from first share to a held portfolio: reading a company, dividends and IPOs, position size, rebalancing and tax.",
     points: ["Read a DSE company page and its financials", "Handle dividends, bonus shares, record dates and IPOs", "Size positions and rebalance a practice portfolio"],
@@ -106,8 +110,7 @@ function CourseCards() {
           Learning in the Kosh app is free, starting with Money basics. These three
           courses go further. {COURSE_LIST} each, or {COURSE_FOUNDING} founding price if
           you have a Kosh account and have joined the waitlist for the full app
-          with a licensed broker. Request access and we&rsquo;ll email you the
-          payment details.
+          with a licensed broker. Open a course in the app to start.
         </p>
         <div className="course-grid" data-stagger="100">
           {courses.map((course) => {
@@ -118,7 +121,7 @@ function CourseCards() {
                 <h3>{course.title}</h3>
                 <p>{course.note}</p>
                 <ul>{course.points.map((point) => <li key={point}><Check size={15} />{point}</li>)}</ul>
-                <footer><b>{COURSE_LIST} · {COURSE_FOUNDING} founding</b><a href={enrol(course.title)}>Request access <ArrowRight size={15} /></a></footer>
+                <footer><b>{COURSE_LIST} · {COURSE_FOUNDING} founding</b><a href={appLink(`/course/${course.slug}`, "courses")}>Start course <ArrowRight size={15} /></a></footer>
               </article>
             );
           })}

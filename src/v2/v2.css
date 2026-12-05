@@ -3254,3 +3254,76 @@
 }
 .mission__trial { margin-top: 14px; font-size: 14px; color: var(--ink-soft); }
 @media (max-width: 640px) { .hero__trial { font-size: 12px; margin-top: 8px; } }
+
+/* ============================================================
+   DAWN — light theme (Dec 2026)
+   Cream paper, deep ink, peach and sage from the dawn art.
+   Lime and purple stay as small accents only. The CRT glass is
+   the one dark object on the page.
+   ============================================================ */
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-full-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-full-italic.woff2") format("woff2-variations"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("/fonts/geist-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+
+.v2 {
+  --bg: #f7f1e8;
+  --bg2: #fffbf5;
+  --fg: #14204a;
+  --muted: rgba(20, 32, 74, 0.64);
+  --glass: rgba(20, 32, 74, 0.04);
+  --stroke: rgba(20, 32, 74, 0.12);
+  --purple: hsl(262 62% 48%);
+  --peach: #e9a88a;
+  --sage: #7f9a7c;
+  --grad-neon: linear-gradient(135deg, #14204a, hsl(262 62% 48%));
+  --paper: #efe6d8;
+
+  /* Fraunces for display (soft, editorial); Geist for everything you read or tap */
+  --font-d: "Fraunces", Georgia, serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-h: "Geist", system-ui, sans-serif;
+  --font-b: "Geist", system-ui, sans-serif;
+  --font-m: "Geist Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+.v2 :where(h1, h2, h3) {
+  font-weight: 560;
+  letter-spacing: -0.022em;
+  font-variation-settings: "SOFT" 60, "opsz" 96;
+}
+.v2 ::selection { background: var(--peach); color: var(--fg); }
+.v2 .grad-text { background: none; -webkit-text-fill-color: currentColor; color: var(--purple); font-style: italic; }
+
+/* buttons: ink on cream, never lime-on-cream */
+.v2 .btn-primary { background: var(--fg); color: var(--bg2); box-shadow: none; }
+.v2 .btn-primary:hover { background: var(--purple); color: #fff; }
+.v2 .btn-glass { color: var(--fg); border-color: var(--stroke); background: var(--bg2); }
+.v2 .btn-glass:hover { border-color: var(--fg); }
+
+/* paper bands become a warmer step of the same page */
+.v2 .paper-sec { background: var(--paper); --bg2: #f8f2e9; }
+.paper-sec .offer__card { background: var(--bg2); }
+.numbers__item:first-child b { color: var(--purple); }
+.door__kicker { color: var(--purple); }
+
+/* dawn: navigation and sheet on cream; footer is the one ink-navy block */
+.v2 .nav { background: rgba(247, 241, 232, 0.78); }
+.v2 .nav--hero { background: transparent; border-bottom-color: transparent; }
+.v2 .nav--hero .nav__brand, .v2 .nav__brand { color: var(--fg); }
+.v2 .nav__simple { color: rgba(20, 32, 74, 0.72); }
+.v2 .nav__simple a:hover, .v2 .nav__simple a:focus-visible, .v2 .nav__links > a:hover { color: var(--purple); }
+.v2 .nav__burger i { background: var(--fg); }
+.v2 .sheet { background: rgba(247, 241, 232, 0.98); }
+.v2 .nav__dl:hover, .v2 .sheet__dl:hover { color: var(--purple); border-color: var(--purple); }
+.v2 .foot {
+  background: #14204a; --fg: #f4efe6; --muted: rgba(244, 239, 230, 0.66); --stroke: rgba(244, 239, 230, 0.14);
+  color: var(--fg);
+}
+.v2 .foot h4 { color: rgba(244, 239, 230, 0.5); }
+.v2 .foot ul a:hover { color: var(--peach); }
+.v2 .foot__qr { --qr-bg: #14204a; }
+.v2 .nav__hero-menu { color: var(--fg); border-color: var(--stroke); }
+/* one primary style: ink, not lime */
+.v2 .nav__hero-start { background: var(--fg); color: var(--bg2); }
+.v2 .nav--hero { background: rgba(247, 241, 232, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
