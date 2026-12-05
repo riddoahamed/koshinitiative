@@ -92,7 +92,7 @@ const HeroMachine = () => {
         left = vw / 2 - MONITOR_CX * sw;
         /* the glass centre sits a little below the middle, so the headline
            has the sky above it and the buttons the cream floor below */
-        top = vh * 0.56 - (GLASS_Y + GLASS_H / 2) * sh;
+        top = vh * 0.53 - (GLASS_Y + GLASS_H / 2) * sh;
         /* deliberately NOT clamped to the viewport edges: that clamp is what
            forces a cover fit, and a cover fit is the bug */
       } else {
