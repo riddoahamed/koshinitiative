@@ -1,34 +1,48 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { KOSH_APP_URL } from "@/lib/links";
+import { Draggable } from "gsap/Draggable";
+import { appLink } from "@/lib/links";
+import { track } from "@/lib/analytics";
 import { PLUS_TRIAL } from "./copy";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, Draggable);
 
-/* Artwork geometry (fractions of the 1672x941 plate) */
+/* Artwork geometry (fractions of the 1672x941 dawn plate) */
 const PLATE_W = 1672;
 const PLATE_H = 941;
-const MONITOR_CX = 0.665;
-const MONITOR_CY = 0.46;
+const MONITOR_CX = 0.632;
+const MONITOR_CY = 0.6;
 /* 50 cells so 2% lands on exactly one of them and the maths is honest */
 const BOOT_CELLS = 50;
 
 /* black-glass bounds, as fractions of the stage (matches .crt in CSS) */
-const GLASS_X = 0.5472;
-const GLASS_Y = 0.2672;
-const GLASS_W = 0.2428;
-const GLASS_H = 0.3568;
+const GLASS_X = 0.5526;
+const GLASS_Y = 0.4867;
+const GLASS_W = 0.1591;
+const GLASS_H = 0.2285;
 
-/* off → (click) boot flash → ui (menu written on the black screen)
+/* off → (taka goes in) boot flash → ui (two choices on the glass)
+   → menu (Explore: the site's pages on the glass)
    → dive (scroll zooms into the black screen; it takes over the viewport) */
-type Phase = "off" | "boot" | "ui" | "dive";
+type Phase = "off" | "boot" | "ui" | "menu" | "dive";
+
+const SITE_MENU = [
+  { label: "Free lessons", href: "/bd/start" },
+  { label: "Courses", href: "/bd/offerings/courses" },
+  { label: "Learn", href: "/learn" },
+  { label: "Games", href: "/bd/vote" },
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
+];
 
 const HeroMachine = () => {
   const wrapRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const fadeRef = useRef<HTMLDivElement>(null);
+  const crtRef = useRef<HTMLDivElement>(null);
+  const takaRef = useRef<HTMLButtonElement>(null);
   const [phase, setPhase] = useState<Phase>("off");
   const phaseRef = useRef<Phase>("off");
   phaseRef.current = phase;
@@ -65,7 +79,7 @@ const HeroMachine = () => {
         /* the black screen should occupy this much of the viewport width; the
            bezel and casing around it land at roughly 1.5x that, which is what
            leaves the margin */
-        const GLASS_TARGET = 0.6;
+        const GLASS_TARGET = 0.62;
         let scale = (vw * GLASS_TARGET) / (GLASS_W * PLATE_W);
         scale = Math.min(scale, (vh * 0.82) / PLATE_H); // never taller than the frame
         sw = PLATE_W * scale;
@@ -76,7 +90,9 @@ const HeroMachine = () => {
            0.46 and centring on that pushed the whole image down, leaving a
            taller black band above it than below. */
         left = vw / 2 - MONITOR_CX * sw;
-        top = (vh - sh) / 2;
+        /* the glass centre sits a little below the middle, so the headline
+           has the sky above it and the buttons the cream floor below */
+        top = vh * 0.56 - (GLASS_Y + GLASS_H / 2) * sh;
         /* deliberately NOT clamped to the viewport edges: that clamp is what
            forces a cover fit, and a cover fit is the bug */
       } else {
@@ -109,8 +125,9 @@ const HeroMachine = () => {
   }, []);
 
   /* ---------- power on: quick CRT beam, then the menu is written on screen ---------- */
-  const powerOn = (fast = false) => {
+  const powerOn = (fast = false, via = "scroll") => {
     if (phaseRef.current !== "off") return;
+    track("hero_booted", { via });
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || fast) {
       setPhase("ui");
@@ -120,6 +137,40 @@ const HeroMachine = () => {
     timers.current.push(window.setTimeout(() => setPhase("ui"), 480));
   };
   useEffect(() => () => timers.current.forEach(window.clearTimeout), []);
+
+  /* ---------- the taka: drag it (or tap it) into the computer ---------- */
+  const feed = (via: string) => {
+    const taka = takaRef.current, crt = crtRef.current;
+    if (!taka || !crt || phaseRef.current !== "off") return;
+    const t = taka.getBoundingClientRect(), g = crt.getBoundingClientRect();
+    taka.classList.add("is-in");
+    gsap.to(taka, {
+      x: `+=${g.left + g.width / 2 - (t.left + t.width / 2)}`,
+      y: `+=${g.top + g.height / 2 - (t.top + t.height / 2)}`,
+      scale: 0.2, rotation: -14, autoAlpha: 0, duration: 0.5, ease: "power3.in",
+      onComplete: () => powerOn(false, via),
+    });
+  };
+  useEffect(() => {
+    const taka = takaRef.current, crt = crtRef.current, hero = heroRef.current;
+    if (!taka || !crt || !hero) return;
+    const home = () => gsap.to(taka, { x: 0, y: 0, rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.55)" });
+    const [d] = Draggable.create(taka, {
+      bounds: hero,
+      minimumMovement: 6,
+      zIndexBoost: false,
+      onPress: () => taka.classList.add("is-held"),
+      onRelease: () => taka.classList.remove("is-held"),
+      onDrag() { crt.classList.toggle("is-hot", this.hitTest(crt, "20%")); },
+      onDragEnd() {
+        crt.classList.remove("is-hot");
+        if (this.hitTest(crt, "20%")) feed("drag");
+        else home();
+      },
+      onClick: () => feed("tap"),
+    });
+    return () => { d.kill(); };
+  }, []);
 
   /* ---------- scroll: menu holds, then we dive into the black screen ---------- */
   useEffect(() => {
@@ -135,7 +186,7 @@ const HeroMachine = () => {
         const vw = hero.clientWidth, vh = hero.clientHeight;
         const gw = GLASS_W * stage.clientWidth;
         const gh = GLASS_H * stage.clientHeight;
-        return Math.min(6, Math.max(vw / gw, vh / gh) * 1.16);
+        return Math.min(10, Math.max(vw / gw, vh / gh) * 1.16);
       };
       gsap
         .timeline({
@@ -149,14 +200,14 @@ const HeroMachine = () => {
               const p = self.progress;
               if (p > 0.05 && phaseRef.current === "off") powerOn(true);
               if (p > 0.30 && phaseRef.current === "boot") setPhase("ui");
-              if (p > 0.60 && phaseRef.current === "ui") setPhase("dive");
+              if (p > 0.60 && (phaseRef.current === "ui" || phaseRef.current === "menu")) setPhase("dive");
               else if (p <= 0.55 && phaseRef.current === "dive") setPhase("ui");
             },
           },
         })
         /* the dive: the black glass grows to fill the viewport */
         .to(stage, { scale: reduced ? 1 : diveScale, ease: "power2.in", duration: 0.45 }, 0.55)
-        /* pure violet-black takes over → seamless handoff to the next section */
+        /* the page colour takes over → seamless handoff to the next section */
         .to(fade, { opacity: 1, ease: "power1.in", duration: 0.26 }, 0.72);
     }, wrapEl);
 
@@ -186,40 +237,28 @@ const HeroMachine = () => {
         </h1>
 
         <div ref={stageRef} className="hero__stage">
-          {/* 442 kB of JPEG on the critical path of every visit, preloaded, on
-              a mostly-mobile Bangladeshi audience. WebP is 145 kB of the same
-              picture; the <source> lets anything too old fall back. */}
           <picture>
-            <source srcSet="/img/hero-plate-off.webp" type="image/webp" />
+            <source srcSet="/img/hero-dawn.webp" type="image/webp" />
             <img
             className="hero__plate"
-            src="/img/hero-plate-off.jpg"
-            alt="A vintage KOSH computer resting in a Bangladeshi night landscape, with a tiger, river, bridge and port cranes behind it"
+            src="/img/hero-dawn.jpg"
+            alt="A vintage Kosh computer on a Bangladeshi riverbank at dawn, with a tiger cub, a half-hidden treasure chest, the river, a bridge and port cranes behind it"
             draggable={false}
             />
           </picture>
 
           {/* the black screen itself: text written straight on the glass */}
-          <div className={`crt ${phase === "off" ? "" : "on"} ${phase}`}>
+          <div ref={crtRef} className={`crt ${phase === "off" ? "" : "on"} ${phase}`}>
             <div className="crt__beam" />
 
-            {/* ── THE BOOT SCREEN ─────────────────────────────────────────
-                A concise machine readout, not a centred marketing card. The
-                display stops at 2%; the statistic below is one complete,
-                readable sentence inside the actual CRT glass.
-                The whole screen is the button, so a tap anywhere powers on. */}
+            {/* ── THE BOOT SCREEN: waiting for the taka ─────────────────── */}
             {phase === "off" && (
-              <button className="crt__hint" onClick={() => powerOn()} aria-label="Power on Kosh">
+              <div className="crt__hint" aria-hidden="true">
                 <span className="boot">
                   <span className="boot__top">
                     KOSH OS 1.0<i />
                   </span>
-
-                  <span
-                    className="boot__bar"
-                    role="img"
-                    aria-label="Loading bar stopped at 2 percent"
-                  >
+                  <span className="boot__bar">
                     {Array.from({ length: BOOT_CELLS }, (_, i) => (
                       <i
                         key={i}
@@ -228,11 +267,9 @@ const HeroMachine = () => {
                       />
                     ))}
                   </span>
-
                   <span className="boot__legend">
                     <span className="boot__small">2% loaded</span>
                   </span>
-
                   <span className="boot__stat">
                     <b>Don&rsquo;t invest blindly.</b>
                   </span>
@@ -240,54 +277,48 @@ const HeroMachine = () => {
                     <span>We break it down till you get it.</span>
                     <span>Then you invest.</span>
                   </span>
+                  <span className="boot__insert">&#9656; drop the taka in</span>
                 </span>
-              </button>
+              </div>
             )}
-            <nav className="crt__ui" aria-label="Kosh menu">
-              <div className="crt__top">
-                <div className="crt__nav">
-                  {/* Four, so the menu never crowds Try Kosh off the glass. */}
-                  <a href="/about">About</a>
-                  <a href="/bd/offerings/courses">Courses</a>
-                  <a href="/learn">Learn</a>
-                  <a href="/blog">Blog</a>
+
+            {/* ── after the taka: two choices, then the site's pages ────── */}
+            <div className="crt__ui">
+              {phase !== "menu" ? (
+                <div className="crt__choices">
+                  <a className="crt__choice crt__choice--go" href={appLink("/auth?signup=1", "hero-crt")}>
+                    Sign up for Kosh Finance
+                  </a>
+                  <button className="crt__choice" type="button" onClick={() => { setPhase("menu"); track("hero_explore"); }}>
+                    Explore the website
+                  </button>
                 </div>
-              </div>
-              <div className="crt__mid">
-                <div className="crt__ctas">
-                  {/* "Learn Something Free" was removed from the glass: it was
-                      the longest string on a ~225px screen and the only one
-                      that wrapped. /start is still one tap away in the nav
-                      under "If I started today", and the section below the
-                      hero opens on it. One CTA on the screen also gives the
-                      machine a single obvious thing to do. */}
-                  <a className="crt__cta" href={KOSH_APP_URL}>Try Kosh</a>
-                </div>
-              </div>
-              <button className="crt__explore" onClick={explore}>
-                Explore{" "}
-                <span className="arr">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 4v15m0 0-6-6m6 6 6-6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </button>
-            </nav>
+              ) : (
+                <nav className="crt__menu" aria-label="Kosh website">
+                  <div className="crt__nav">
+                    {SITE_MENU.map((m) => <a key={m.href} href={m.href}>&rsaquo; {m.label}</a>)}
+                  </div>
+                  <button className="crt__explore" onClick={explore}>
+                    Scroll in{" "}
+                    <span className="arr">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 4v15m0 0-6-6m6 6 6-6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                  </button>
+                </nav>
+              )}
+            </div>
           </div>
 
+          {/* the taka bundle: drag it into the screen, or tap it */}
           <button
-            className="hero__power"
-            aria-label="Power on the Kosh machine"
-            onClick={() => powerOn()}
-          />
-
-          {/* clean annotation callout → the K power badge */}
-          <button className="hero__callout" onClick={() => powerOn()}>
-            <span className="hero__callout-text">
-              power on<em>explore kosh</em>
-            </span>
-            <span className="hero__callout-line" />
-            <span className="hero__callout-tip">▸</span>
+            ref={takaRef}
+            type="button"
+            className={`hero__taka${booted ? " is-gone" : ""}`}
+            aria-label="Put the taka into the computer"
+          >
+            <img src="/img/taka-bundle.webp" alt="" draggable={false} />
           </button>
         </div>
 
@@ -304,33 +335,19 @@ const HeroMachine = () => {
             Free lessons · risk-free practice on real prices · we never touch
             your money
           </p>
-          {/* The next step has to be on the first screen, not behind the
-              power button: most visitors never press it. */}
           <div className="hero__strap-ctas">
-            {/* The app opens in guest mode: look around before any sign-up.
-                The quiz is the softer door: one minute, then it points you on. */}
-            <a className="btn btn-primary" href={KOSH_APP_URL}>Explore the app free</a>
+            <a className="btn btn-primary" href={appLink("/", "hero")}>Explore the app free</a>
             <a className="btn btn-glass" href="/bd/quiz">Take the 1-min quiz</a>
           </div>
           <p className="hero__trial">{PLUS_TRIAL}</p>
         </div>
-
-        {/* The fact arrives like a message on your phone, not a banner. */}
-        <aside className="hero__fact" aria-label="Did you know">
-          <img src="/img/kosh-logo.png" alt="" width={30} height={30} />
-          <p>
-            <span className="hero__fact-from">Kosh <i>· did you know</i></span>
-            <b>98%</b> of Bangladeshis don&rsquo;t have a formal investment account.
-            <small>Source: CDBL</small>
-          </p>
-        </aside>
 
         <div className="hero__scrollcue" aria-hidden="true">
           <span>scroll</span>
           <i />
         </div>
 
-        <button className="hero__skip" onClick={() => { powerOn(true); explore(); }}>
+        <button className="hero__skip" onClick={() => { powerOn(true, "skip"); explore(); }}>
           skip intro
         </button>
 

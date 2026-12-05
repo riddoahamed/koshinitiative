@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { KOSH_APP_URL, KOSH_WAITLIST_EMAIL_URL } from "@/lib/links";
+import { AppLink } from "./AppLink";
 import { mailto } from "./copy";
 
 /* ---------------- OFFER — what is free, what costs money ----------------
@@ -35,9 +35,9 @@ export const Offer = () => (
             <li><b>Tools</b> · fund screener, FDR and SIP calculators</li>
             <li><b>Money Lab</b> · Compare, Asset Battle and Time Machine presets, coming soon</li>
           </ul>
-          <a className="offer__cta" href={KOSH_APP_URL}>
+          <AppLink className="offer__cta" to="/" from="offer">
             Open the app free <ArrowRight size={15} strokeWidth={2.2} />
-          </a>
+          </AppLink>
         </div>
 
         <div className="offer__card glass" data-reveal="scale">
@@ -45,9 +45,9 @@ export const Offer = () => (
           <ul>
             <li><b>Verified investors</b> · real people, portfolios we check. We&rsquo;re onboarding the first ones now.</li>
           </ul>
-          <a className="offer__cta" href={KOSH_WAITLIST_EMAIL_URL}>
+          <AppLink className="offer__cta" to="/courses" from="offer-waitlist">
             Join the waitlist <ArrowRight size={15} strokeWidth={2.2} />
-          </a>
+          </AppLink>
         </div>
 
         <div className="offer__card glass" data-reveal="scale">

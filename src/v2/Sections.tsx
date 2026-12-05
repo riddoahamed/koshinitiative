@@ -6,7 +6,7 @@ import {
   ArrowRight,
   BookOpen,
 } from "lucide-react";
-import { KOSH_APP_URL } from "@/lib/links";
+import { appLink } from "@/lib/links";
 import { PROMISE_CHIPS } from "./copy";
 
 /* ---------------- PROMISE — the one line, said plainly ----------------
@@ -27,7 +27,7 @@ export const Pitch = () => (
       </p>
       <div className="about__ctas" data-reveal="scale">
         <a className="btn btn-primary" href="/bd/start">Learn something free</a>
-        <a className="btn btn-glass" href={KOSH_APP_URL}>Try Kosh</a>
+        <a className="btn btn-glass" href={appLink("/", "paths")}>Try Kosh</a>
       </div>
       <div className="about__chips" data-reveal="fade">
         {PROMISE_CHIPS.map((c) => <span key={c}>{c}</span>)}
@@ -47,7 +47,7 @@ const DOORS = [
     kicker: "1 minute",
     t: "What kind of investor am I?",
     p: "A few taps about your life and money. Everything after it is tuned to you.",
-    href: `${KOSH_APP_URL}/check`,
+    href: appLink("/check", "doors"),
     cta: "Start the check",
   },
   {
@@ -55,7 +55,7 @@ const DOORS = [
     kicker: "2 minutes a lesson",
     t: "Learn it like a game",
     p: "Short lessons with XP, streaks and mini-games like Scam Spotter. Lesson one is waiting.",
-    href: `${KOSH_APP_URL}/learn`,
+    href: appLink("/learn", "doors"),
     cta: "Start lesson one",
   },
   {
@@ -63,7 +63,7 @@ const DOORS = [
     kicker: "10 games",
     t: "Play with money",
     p: "Fly Doggesh through a candle chart, swipe on pitches, play the scammer. Zero real money.",
-    href: `${KOSH_APP_URL}/play`,
+    href: appLink("/play", "doors"),
     cta: "Open the arcade",
   },
 ];

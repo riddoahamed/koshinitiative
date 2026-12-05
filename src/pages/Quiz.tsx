@@ -15,7 +15,7 @@ const VoxelPortrait = lazy(() =>
 import { ARCHETYPES, AXIS_LABEL, type Traits } from "@/v2/persona/archetypes";
 import { SCENARIOS, type Scenario } from "@/v2/persona/scenarios";
 import { AXES, classify, type Answers, type Result } from "@/v2/persona/engine";
-import { KOSH_APP_URL } from "@/lib/links";
+import { appLink } from "@/lib/links";
 
 /* ── /quiz — "What kind of investor am I?" ────────────────────────────────────
    Was six questions about your buffer and your income. That version asked you
@@ -211,7 +211,7 @@ const Reveal = ({ r, onRestart }: { r: Result; onRestart: () => void }) => {
 
       <a
         className="result__cta"
-        href={`${KOSH_APP_URL}${a.next.href}`}
+        href={appLink(a.next.href, "quiz")}
         target="_blank"
         rel="noreferrer"
       >

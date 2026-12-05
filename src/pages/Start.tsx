@@ -1,6 +1,6 @@
 import { ArrowRight, Target, BookOpen, LineChart, ShieldCheck, Wallet } from "lucide-react";
 import PageShell from "@/v2/PageShell";
-import { KOSH_APP_URL } from "@/lib/links";
+import { appLink } from "@/lib/links";
 
 /* ── /start ───────────────────────────────────────────────────────────────────
    "If I were to start investing today…" — the page the site never had.
@@ -42,7 +42,7 @@ const STEPS = [
     when: "this month · zero risk",
     t: "Practise with money that isn't real",
     p: "Paper-invest on real market prices. The point isn't the return. It's finding out what you do when the number goes red, before that costs you anything.",
-    href: KOSH_APP_URL,
+    href: appLink("/portfolio", "start"),
     cta: "Try Kosh",
   },
   {
@@ -132,7 +132,7 @@ const Start = () => (
             touch your money.
           </p>
           <div className="page-cta__row">
-            <a className="btn btn-primary" href={KOSH_APP_URL} target="_blank" rel="noreferrer">
+            <a className="btn btn-primary" href={appLink("/auth?signup=1", "start")} target="_blank" rel="noreferrer">
               Try Kosh <ArrowRight size={16} strokeWidth={2.4} />
             </a>
             <a className="btn btn-glass" href="/bd/quiz">Not sure? Take the 60-second check</a>

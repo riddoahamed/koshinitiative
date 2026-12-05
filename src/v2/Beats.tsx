@@ -22,6 +22,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 // design-rules §2: the literal lives inside var(), not as a raw hsl() colour.)
 const RED = "var(--kosh-red, 0 84% 60%)";
 const LIME = "var(--kosh-lime, 87 52% 58%)";
+const ACCENT = "var(--kosh-ink-accent, 262 62% 48%)";
 const MUTED = "var(--muted, 240 5% 26%)";
 const BORDER = "var(--border, 240 6% 30%)";
 
@@ -122,7 +123,7 @@ export function StreakBeat({ choices, onPick, choiceClass, listClass }: BeatProp
                 animation: done ? "pulse 1.6s ease-in-out infinite" : undefined,
               }}
             />
-            <span className="text-[10px] font-bold" style={{ color: done ? `hsl(${LIME})` : undefined }}>
+            <span className="text-[10px] font-bold" style={{ color: done ? `hsl(${ACCENT})` : undefined }}>
               D6
             </span>
           </div>
@@ -171,7 +172,7 @@ export function CrowdBeat({ choices, onPick, choiceClass, listClass }: BeatProps
   return (
     <div className="space-y-5">
       <div className="rounded-2xl border border-border bg-card p-5 text-center">
-        <p className="text-5xl font-bold tabular-nums" style={{ color: `hsl(${LIME})` }}>
+        <p className="text-5xl font-bold tabular-nums" style={{ color: `hsl(${ACCENT})` }}>
           {pct.toFixed(0)}%
         </p>
         <p className="mt-1 text-xs text-foreground/45">of buyers went into the same share this week</p>
@@ -243,13 +244,13 @@ export function TickerBeat({ choices, onPick, choiceClass, listClass }: BeatProp
       <div className="rounded-2xl border border-border bg-card p-4">
         <div className="flex items-baseline justify-between">
           <span className="text-xs font-bold uppercase tracking-widest text-foreground/40">Your position</span>
-          <span className="text-2xl font-bold tabular-nums" style={{ color: `hsl(${LIME})` }}>
+          <span className="text-2xl font-bold tabular-nums" style={{ color: `hsl(${ACCENT})` }}>
             +{changePct.toFixed(2)}%
           </span>
         </div>
 
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="mt-3 h-28 w-full" aria-hidden="true">
-          <path d={path} fill="none" stroke={`hsl(${LIME})`} strokeWidth={1.6}
+          <path d={path} fill="none" stroke={`hsl(${ACCENT})`} strokeWidth={1.6}
             vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
         </svg>
 

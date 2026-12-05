@@ -10,7 +10,7 @@ import {
   type Post,
   type PostSource,
 } from "@/v2/posts";
-import { KOSH_APP_URL } from "@/lib/links";
+import { appLink } from "@/lib/links";
 
 /* ── /blog ────────────────────────────────────────────────────────────────────
    The library: lessons, guides, how-tos and the questions people actually ask,
@@ -183,7 +183,7 @@ const Blog = () => {
               free, and we never touch your money.
             </p>
             <div className="page-cta__row">
-              <a className="btn btn-primary" href={KOSH_APP_URL} target="_blank" rel="noreferrer">
+              <a className="btn btn-primary" href={appLink("/auth?signup=1", "blog")} target="_blank" rel="noreferrer">
                 Try Kosh <ArrowRight size={16} strokeWidth={2.4} />
               </a>
               <a className="btn btn-glass" href="/learn">Take a 2-minute lesson</a>

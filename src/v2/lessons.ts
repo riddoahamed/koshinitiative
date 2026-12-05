@@ -1,3 +1,4 @@
+import { appLink } from "@/lib/links";
 /* ── Quick lessons ────────────────────────────────────────────────────────────
    Six lessons a complete beginner can finish in a coffee break. They live on
    the marketing site on purpose: you should be able to learn something from
@@ -19,7 +20,7 @@ export interface Lesson {
   zone: { href: string; label: string; blurb: string };
 }
 
-const APP = "https://app.koshfinance.com";
+
 
 export const LESSONS: Lesson[] = [
   {
@@ -36,7 +37,7 @@ export const LESSONS: Lesson[] = [
     ],
     takeaway: "If you can’t explain where the return comes from, you’re not investing.",
     zone: {
-      href: `${APP}/zones/zone-1`,
+      href: appLink("/zones/zone-1", "lessons"),
       label: "Zone 1 · Understand how money works",
       blurb:
         "Eight modules on savings versus investing versus trading, emergency funds, the four-bucket system and the traps your own head sets.",
@@ -57,7 +58,7 @@ export const LESSONS: Lesson[] = [
     ],
     takeaway: "Build the buffer first. It’s what lets you hold on when everyone else sells.",
     zone: {
-      href: `${APP}/zones/zone-2`,
+      href: appLink("/zones/zone-2", "lessons"),
       label: "Zone 2 · Know where your money goes",
       blurb:
         "Why budgets fail, using your bKash history as a tracker, and the five-number monthly review that keeps a buffer alive.",
@@ -78,7 +79,7 @@ export const LESSONS: Lesson[] = [
     ],
     takeaway: "Safe doesn’t mean growing. Check your return against inflation, not against zero.",
     zone: {
-      href: `${APP}/zones/zone-5`,
+      href: appLink("/zones/zone-5", "lessons"),
       label: "Zone 5 · Choose where to keep your savings",
       blurb:
         "A deep dive into every major Bangladeshi savings instrument: how each works, when to use it, and how to combine them.",
@@ -99,7 +100,7 @@ export const LESSONS: Lesson[] = [
     ],
     takeaway: "One fund spreads your risk. Its fee is the one cost you’re guaranteed to pay.",
     zone: {
-      href: `${APP}/zones/zone-8`,
+      href: appLink("/zones/zone-8", "lessons"),
       label: "Zone 8 · Build a mix that fits you",
       blurb:
         "Mutual fund types in Bangladesh, allocation by risk profile, and how to think about property without romance.",
@@ -122,7 +123,7 @@ export const LESSONS: Lesson[] = [
     ],
     takeaway: "Guaranteed + urgent + unverifiable = walk away. You lose nothing by being slow.",
     zone: {
-      href: `${APP}/zones/zone-7`,
+      href: appLink("/zones/zone-7", "lessons"),
       label: "Zone 7 · Stop your own brain losing you money",
       blurb:
         "Loss aversion, anchoring, FOMO and herd behaviour: the patterns every scam here is built to exploit.",
@@ -143,7 +144,7 @@ export const LESSONS: Lesson[] = [
     ],
     takeaway: "Start small, write down why, and leave it alone. Behaviour beats stock-picking.",
     zone: {
-      href: `${APP}/zones/zone-6`,
+      href: appLink("/zones/zone-6", "lessons"),
       label: "Zone 6 · Buy your first share",
       blurb:
         "The Dhaka Stock Exchange, opening a BO account, equity fundamentals, and what retail investors get wrong.",
