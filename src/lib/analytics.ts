@@ -1,8 +1,12 @@
-import posthog from "posthog-js";
+import type { PostHog } from "posthog-js";
 import { KOSH_APP_URL, captureFirstTouch } from "./links";
 
 const env = import.meta.env;
 let ready = false;
+/* posthog-js is ~50 kB gzipped, so it loads after the page is up, never in
+   the first paint. Events fired before it arrives wait in this queue. */
+let ph: PostHog | null = null;
+const queue: [string, Record<string, unknown> | undefined][] = [];
 
 /* Optional third-party loaders: only when the id is set. */
 const addScript = (src?: string, inline?: string) => {
@@ -33,15 +37,26 @@ export const initAnalytics = () => {
   captureFirstTouch();
   const key = env.VITE_POSTHOG_KEY as string | undefined;
   if (key) {
-    posthog.init(key, {
-      api_host: (env.VITE_POSTHOG_HOST as string | undefined) || "https://us.i.posthog.com",
-      capture_pageview: true,
-      capture_pageleave: true,
-      autocapture: true,
-      person_profiles: "identified_only",
-      disable_session_recording: true,
-      cross_subdomain_cookie: true,
-    });
+    const start = () =>
+      import("posthog-js").then(({ default: posthog }) => {
+        posthog.init(key, {
+          api_host: (env.VITE_POSTHOG_HOST as string | undefined) || "https://us.i.posthog.com",
+          capture_pageview: true,
+          capture_pageleave: true,
+          autocapture: true,
+          person_profiles: "identified_only",
+          disable_session_recording: true,
+          cross_subdomain_cookie: true,
+        });
+        ph = posthog;
+        queue.splice(0).forEach(([e, p]) => posthog.capture(e, p));
+      }).catch(() => { /* blocked by an ad blocker: carry on without */ });
+    const idle = () =>
+      "requestIdleCallback" in window
+        ? window.requestIdleCallback(() => void start(), { timeout: 2500 })
+        : window.setTimeout(() => void start(), 1200);
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
   }
   /* One listener tracks every click into the app, wherever the link lives. */
   document.addEventListener("click", (e) => {
@@ -61,5 +76,6 @@ export const initAnalytics = () => {
 
 export const track = (event: string, props?: Record<string, unknown>) => {
   if (typeof window === "undefined" || !env.VITE_POSTHOG_KEY) return;
-  posthog.capture(event, props);
+  if (ph) ph.capture(event, props);
+  else if (queue.length < 50) queue.push([event, props]);
 };

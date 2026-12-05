@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { ArrowUpRight, GraduationCap, Landmark, BarChart3, Download } from "lucide-react";
 import { KOSH_DOWNLOAD_URL, appLink } from "@/lib/links";
 import { AppLink } from "./AppLink";
 import { AndroidGlyph } from "./AndroidGlyph";
 import { MAIL, mailto, VP_SHORT } from "./copy";
 import { setScrollLock } from "./scrollLock";
-import QrCode from "./QrCode";
+/* qrcode is ~25 kB and only draws the footer QR, so it loads on its own */
+const QrCode = lazy(() => import("./QrCode"));
 
 /* ---------------- ORGS — institutions + financial partners ---------------- */
 export const Orgs = () => (
@@ -203,7 +204,9 @@ export const FootV2 = () => (
           unit things grow from.
         </p>
         <div className="foot__qr">
-          <QrCode value={appLink("/", "footer-qr")} size={104} />
+          <Suspense fallback={<span style={{ display: "block", width: 104, height: 104 }} />}>
+            <QrCode value={appLink("/", "footer-qr")} size={104} />
+          </Suspense>
           <div>
             <b>Scan to open the beta</b>
             <span>app.koshfinance.com</span>
