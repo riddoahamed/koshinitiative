@@ -47,13 +47,6 @@
   overflow-x: clip;
 }
 
-/* the hero (rebuilt separately) and its nav keep the original dark tokens */
-.heroWrap, .nav--hero {
-  --bg: hsl(250 35% 7%); --bg2: hsl(250 30% 10%); --fg: hsl(240 20% 96%);
-  --muted: hsl(250 15% 67%); --accent: hsl(85 95% 65%); --mint: hsl(156 85% 62%);
-  --purple: hsl(270 95% 65%);
-  --glass: rgba(255, 255, 255, 0.05); --stroke: rgba(255, 255, 255, 0.1);
-}
 
 .v2 *, .v2 *::before, .v2 *::after { box-sizing: border-box; }
 .v2 ::selection { background: var(--lime); color: #101503; }
@@ -3283,3 +3276,121 @@
 .who__learnlink { border-bottom-color: rgba(190, 247, 89, 0.4); }
 .who .incl__node { background: rgba(247, 241, 232, 0.06); }
 .v2 ::selection { color: #14204a; }
+
+/* =====================================================================
+   DAWN HERO (Dec 2026): the same machine, painted at dawn, light theme.
+   The CRT glass stays phosphor-on-black: the one dark object on the page.
+   ===================================================================== */
+.heroWrap { background: var(--bg); }
+.hero { background: linear-gradient(180deg, #8ca5cd 0%, #b9c4da 34%, #e9dccd 70%, #f7f1e8 100%); }
+.hero__stage::before { height: 14%; background: linear-gradient(180deg, #8ca5cd 0%, rgba(140, 165, 205, 0) 100%); }
+.hero__stage::after { height: 12%; background: linear-gradient(0deg, #f7f1e8 0%, rgba(247, 241, 232, 0) 100%); }
+.hero__vign { background: radial-gradient(130% 100% at 50% 45%, transparent 62%, rgba(20, 32, 74, 0.10) 100%); }
+.hero__fade { background: var(--bg); }
+
+/* the glass of the dawn plate (fractions mirror GLASS_* in HeroMachine.tsx) */
+.crt {
+  left: 55.26%; top: 48.67%; width: 15.91%; height: 22.85%;
+  clip-path: inset(0 round 5% / 7%);
+  background: #0c120d;
+}
+.crt.is-hot { box-shadow: inset 0 0 0 0.6cqw var(--lime), inset 0 0 6cqw rgba(190, 247, 89, 0.45); }
+.crt__hint { cursor: default; pointer-events: none; padding: 7% 8%; }
+.boot__insert {
+  margin-top: 0.6cqw; font-size: 3.4cqw; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--lime); animation: bootCaret 1.05s steps(1) infinite;
+}
+
+/* after the taka: two choices, written on the glass */
+.crt__ui { padding: 9% 9%; justify-content: center; }
+.crt__choices { display: flex; flex-direction: column; gap: 5cqw; width: 100%; }
+.crt__choice {
+  display: block; width: 100%; padding: 4.2cqw 3cqw; text-align: center;
+  font-family: var(--font-px); font-size: 5.4cqw; line-height: 1.15; letter-spacing: 0.02em;
+  color: var(--lime); border: 0.5cqw solid rgba(190, 247, 89, 0.7); border-radius: 1.4cqw;
+  background: transparent; cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+.crt__choice--go { background: var(--lime); color: #0b1406; border-color: var(--lime); }
+.crt__choice:hover, .crt__choice:focus-visible { background: rgba(190, 247, 89, 0.16); outline: none; }
+.crt__choice--go:hover, .crt__choice--go:focus-visible { background: #d4ff7a; color: #0b1406; }
+.crt__menu { display: flex; flex-direction: column; gap: 5cqw; width: 100%; height: 100%; justify-content: center; }
+.crt__menu .crt__nav { gap: 2.6cqw 5cqw; }
+.crt__menu .crt__nav a { font-size: 5.2cqw; color: rgba(225, 255, 190, 0.92); }
+.crt__menu .crt__nav a:hover { color: var(--lime); }
+.crt__menu .crt__explore { font-size: 4.6cqw; }
+.crt.menu .crt__ui { opacity: 1; transform: none; pointer-events: auto; }
+
+/* the taka bundle, floating in the sky above the computer */
+.hero__taka {
+  position: absolute; z-index: 8;
+  left: 56.5%; top: 26%; width: 13.5%;
+  padding: 0; border: 0; background: none;
+  cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 1.2vw 1.4vw rgba(60, 40, 30, 0.28));
+}
+.hero__taka img { display: block; width: 100%; height: auto; animation: takaFloat 3.4s ease-in-out infinite; pointer-events: none; }
+.hero__taka::after {
+  content: "drag me into the screen"; position: absolute; left: 50%; top: 100%;
+  transform: translateX(-50%); margin-top: 0.6vw; white-space: nowrap;
+  font-family: var(--font-px); font-size: clamp(11px, 0.85vw, 14px); letter-spacing: 0.04em;
+  color: #14204a; opacity: 0.8;
+}
+.hero__taka.is-held { cursor: grabbing; }
+.hero__taka.is-held img { animation: none; transform: rotate(-4deg) scale(1.04); }
+.hero__taka.is-in::after, .hero__taka.is-held::after { opacity: 0; }
+.hero__taka.is-gone { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+@keyframes takaFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6%) rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .hero__taka img { animation: none; } }
+
+/* nav over the painted sky */
+.nav--hero {
+  background: linear-gradient(180deg, rgba(140, 165, 205, 0.55) 0%, rgba(140, 165, 205, 0) 100%);
+  border-bottom: 0;
+}
+.nav--hero .nav__brand { color: #14204a; }
+.nav--hero .nav__simple { color: rgba(20, 32, 74, 0.82); }
+.nav--hero .nav__simple a:hover, .nav--hero .nav__simple a:focus-visible { color: var(--accent); }
+.nav--hero .nav__simple a:first-child { color: #14204a; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.nav__hero-start { color: #0b1406; }
+.nav__hero-menu { color: #14204a; border-color: rgba(20, 32, 74, 0.3); }
+
+/* the message: on desktop it sits in the calm sky at the top left, plain
+   text straight on the painting, no capsules */
+.hero__strap { color: #14204a; }
+.hero__strap-vp { color: #14204a; text-shadow: 0 1px 24px rgba(247, 241, 232, 0.7); }
+.hero__strap-vp span { color: var(--accent); }
+.hero__strap-sub { color: rgba(20, 32, 74, 0.72); text-shadow: none; }
+.hero__strap-ctas .btn-glass { background: rgba(255, 250, 243, 0.9); color: #14204a; border: 1px solid rgba(20, 32, 74, 0.16); }
+.hero__trial { color: rgba(20, 32, 74, 0.8); text-shadow: none; }
+@media (min-width: 761px) {
+  .hero__strap {
+    left: clamp(24px, 5vw, 88px); top: clamp(110px, 17vh, 190px); bottom: auto;
+    transform: none; text-align: left; width: min(560px, 42vw);
+  }
+  .hero__strap-vp { font-size: clamp(34px, 3.6vw, 56px); line-height: 1.04; }
+  .hero__strap-sub { white-space: normal; margin-top: 14px; }
+  .hero__strap-ctas { justify-content: flex-start; margin-top: 22px; }
+}
+@media (max-width: 760px) {
+  .hero__stage::after { height: 30%; }
+  .hero__taka { left: 58%; top: 29%; width: 10.5%; }
+  .hero__taka::after { content: "drag me in"; font-size: 11px; }
+  /* phones: the line at the top in the sky, the buttons on the floor */
+  .hero__strap {
+    top: calc(78px + env(safe-area-inset-top)); bottom: max(16px, 2.4vh);
+    left: 20px; right: 20px; width: auto; transform: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    text-align: left;
+  }
+  .hero__strap-vp { font-size: clamp(28px, 8.2vw, 36px); line-height: 1.06; }
+  .hero__strap-sub { white-space: normal; font-size: 10px; margin-top: 8px; }
+  .hero__strap-ctas { flex-direction: row; justify-content: stretch; margin-top: auto; }
+  .hero__strap-ctas .btn { flex: 1; justify-content: center; padding: 12px 10px; font-size: 14px; }
+  .hero__trial { text-align: center; }
+  .hero__skip { display: none; }
+}
+
+.hero__scrollcue span { color: rgba(20, 32, 74, 0.6); }
+.hero__scrollcue i { background: rgba(20, 32, 74, 0.18); }
+.hero__skip { color: rgba(20, 32, 74, 0.55); }
+.hero__skip:hover { color: var(--accent); }
