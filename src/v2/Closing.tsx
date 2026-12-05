@@ -480,7 +480,6 @@ export const NavV2 = ({ pinned = false }: { pinned?: boolean }) => {
         {/* Phones: ten links in two rows took a fifth of the first screen.
             They now sit behind Menu, with the one beginner link kept out. */}
         <div className="nav__hero-mobile">
-          <a className="nav__hero-start" href="/bd/start">Start here</a>
           <button
             type="button"
             className="nav__hero-menu"
