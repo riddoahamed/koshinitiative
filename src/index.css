@@ -7,45 +7,45 @@
 @layer base {
   :root {
     /* Dark base with neon purple + Kosh mint accents */
-    --background: 250 35% 7%;
-    --foreground: 240 20% 96%;
+    --background: 37 45% 94%;
+    --foreground: 226 57% 18%;
 
-    --card: 250 30% 10%;
-    --card-foreground: 240 20% 96%;
+    --card: 36 100% 98%;
+    --card-foreground: 226 57% 18%;
 
-    --popover: 250 35% 9%;
-    --popover-foreground: 240 20% 96%;
+    --popover: 36 100% 98%;
+    --popover-foreground: 226 57% 18%;
 
     /* Neon purple primary */
-    --primary: 270 95% 65%;
-    --primary-foreground: 250 35% 7%;
+    --primary: 262 62% 48%;
+    --primary-foreground: 36 100% 98%;
 
-    --secondary: 250 25% 14%;
-    --secondary-foreground: 240 20% 96%;
+    --secondary: 34 42% 89%;
+    --secondary-foreground: 226 57% 18%;
 
     /* Refined emerald-mint accent — premium, pairs with neon purple */
-    --accent: 156 85% 62%;
-    --accent-foreground: 250 35% 7%;
+    --accent: 34 42% 89%;
+    --accent-foreground: 226 57% 18%;
 
-    --muted: 250 15% 60%;
-    --muted-foreground: 250 15% 65%;
+    --muted: 226 18% 38%;
+    --muted-foreground: 226 18% 38%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 240 20% 96%;
+    --destructive-foreground: 36 100% 98%;
 
-    --border: 270 30% 20%;
-    --input: 250 25% 14%;
-    --ring: 270 95% 65%;
+    --border: 226 32% 85%;
+    --input: 226 32% 85%;
+    --ring: 262 62% 48%;
 
     --radius: 0.5rem;
 
     /* Kosh palette: dark + neon purple + neon green from logo */
-    --kosh-dark: 250 35% 7%;
-    --kosh-offwhite: 240 20% 96%;
+    --kosh-dark: 226 57% 18%;
+    --kosh-offwhite: 37 45% 94%;
     --kosh-mint: 156 85% 62%;
     --kosh-teal: 270 95% 65%;
     --kosh-lime: 85 95% 65%;
-    --kosh-muted: 250 15% 60%;
+    --kosh-muted: 226 18% 38%;
 
     /* Gradients & glows */
     --gradient-neon: linear-gradient(135deg, hsl(270 95% 65%), hsl(156 85% 62%));
@@ -53,8 +53,8 @@
     --shadow-neon-purple: 0 0 40px -10px hsl(270 95% 65% / 0.6);
     --shadow-neon-mint: 0 0 40px -10px hsl(156 85% 62% / 0.5);
 
-    --sidebar-background: 250 35% 9%;
-    --sidebar-foreground: 240 20% 90%;
+    --sidebar-background: 37 45% 94%;
+    --sidebar-foreground: 226 57% 18%;
     --sidebar-primary: 270 95% 65%;
     --sidebar-primary-foreground: 250 35% 7%;
     --sidebar-accent: 250 25% 14%;
