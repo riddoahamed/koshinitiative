@@ -1,4 +1,4 @@
-import { appLink } from "@/lib/links";
+import { appLink } from "../lib/links";
 /* ── Posts ────────────────────────────────────────────────────────────────────
    Two sources, one library:
 
