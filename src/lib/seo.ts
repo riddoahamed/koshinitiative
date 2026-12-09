@@ -1,4 +1,4 @@
-import { SITE_ORIGIN, marketAlternates } from "./marketSeo";
+import { SITE_ORIGIN, SITE_SHARE_IMAGE, SITE_SHARE_IMAGE_ALT, marketAlternates } from "./marketSeo";
 const SITE_URL = SITE_ORIGIN;
 const DEFAULT_TITLE = "Kosh — AI-powered investment discovery & trust platform | Bangladesh";
 const DEFAULT_DESCRIPTION =
@@ -20,11 +20,9 @@ const setMeta = (selector: string, attr: "content" | "href", value: string) => {
   if (el) el.setAttribute(attr, value);
 };
 
-const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
-
 const absolute = (src?: string) => {
   const s = (src ?? "").trim();
-  if (!s) return DEFAULT_IMAGE;
+  if (!s) return SITE_SHARE_IMAGE;
   if (/^https?:\/\//i.test(s)) return s;
   return `${SITE_URL}${s.startsWith("/") ? s : `/${s}`}`;
 };
@@ -56,8 +54,13 @@ export const applySeo = ({ title, description, image, path = "/", robots = "inde
   setMeta('meta[name="twitter:description"]', "content", nextDescription);
   // Kept in step with the edge middleware, which sets the same value for the
   // unfurlers that never run this code.
-  setMeta('meta[property="og:image"]', "content", absolute(image));
-  setMeta('meta[name="twitter:image"]', "content", absolute(image));
+  const shareImage = absolute(image);
+  const shareImageAlt = shareImage === SITE_SHARE_IMAGE ? SITE_SHARE_IMAGE_ALT : "";
+  setMeta('meta[property="og:image"]', "content", shareImage);
+  setMeta('meta[property="og:image:secure_url"]', "content", shareImage);
+  setMeta('meta[property="og:image:alt"]', "content", shareImageAlt);
+  setMeta('meta[name="twitter:image"]', "content", shareImage);
+  setMeta('meta[name="twitter:image:alt"]', "content", shareImageAlt);
   setMeta('meta[name="robots"]', "content", robots);
 };
 

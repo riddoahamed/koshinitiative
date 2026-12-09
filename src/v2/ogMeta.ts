@@ -36,23 +36,26 @@
 import { LOCAL_POSTS, CATEGORY_LABEL, type Post } from "./posts";
 import { PAGE_META, PATH_ALIASES } from "./pageMeta";
 import { fdrBankMeta } from "./fdr/seo";
-import { alternateTags } from "../lib/marketSeo";
+import { alternateTags, SITE_ORIGIN, SITE_SHARE_IMAGE, SITE_SHARE_IMAGE_ALT } from "../lib/marketSeo";
 
-export const SITE = "https://koshfinance.com";
+export const SITE = SITE_ORIGIN;
 
 /** The site card. Also the fallback for anything without a picture of its own.
     We made it, so we know its size — which is why it is the only image here
     that gets to declare one. */
-export const DEFAULT_IMAGE = `${SITE}/og-image.jpg`;
+export const DEFAULT_IMAGE = SITE_SHARE_IMAGE;
 export const DEFAULT_IMAGE_SIZE = { width: 1200, height: 630 } as const;
-
-const DEFAULT_META: RouteMeta = {
-  title: "Kosh: from “where do I start?” to your first real investment",
-  description:
-    "Kosh takes you from “I don't know where to start” to your first real investment. Free money lessons, a 60-second investor-type check, risk-free practice on real market prices, and honest answers. Starting in Bangladesh. We never touch your money.",
-  image: DEFAULT_IMAGE,
+const DEFAULT_IMAGE_META = {
   imageWidth: DEFAULT_IMAGE_SIZE.width,
   imageHeight: DEFAULT_IMAGE_SIZE.height,
+  imageAlt: SITE_SHARE_IMAGE_ALT,
+};
+
+const DEFAULT_META: RouteMeta = {
+  title: brand(PAGE_META["/"].title),
+  description: PAGE_META["/"].description,
+  image: DEFAULT_IMAGE,
+  ...DEFAULT_IMAGE_META,
   type: "website",
 };
 
@@ -60,6 +63,7 @@ export interface RouteMeta {
   title: string;
   description: string;
   image: string;
+  imageAlt?: string;
   /** ── Only set where we actually know it ──────────────────────────────────
       og:image:width / height are a promise to the scraper, and a wrong one is
       worse than none: Facebook lays the card out from the declared size before
@@ -104,18 +108,13 @@ export function metaForPost(post: Post): RouteMeta {
     // No width/height: a cover is a photograph of whatever size it happens to
     // be, and guessing is what breaks the card.
     image: absoluteImage(post.cover),
-    ...(post.cover ? {} : DEFAULT_IMAGE_SIZE_META),
+    ...(post.cover ? {} : DEFAULT_IMAGE_META),
     type: "article",
     publishedTime: post.date,
     author: post.author,
     section: CATEGORY_LABEL[post.category],
   };
 }
-
-const DEFAULT_IMAGE_SIZE_META = {
-  imageWidth: DEFAULT_IMAGE_SIZE.width,
-  imageHeight: DEFAULT_IMAGE_SIZE.height,
-};
 
 const LOCAL_BY_SLUG = new Map(LOCAL_POSTS.map((p) => [p.slug, p]));
 
@@ -177,7 +176,7 @@ function pageCard(path: string): RouteMeta {
     title: brand(page.title),
     description: page.description,
     image: DEFAULT_IMAGE,
-    ...DEFAULT_IMAGE_SIZE_META,
+    ...DEFAULT_IMAGE_META,
     type: "website",
     ...(page.noindex ? { noindex: true } : {}),
   };
@@ -231,12 +230,14 @@ ${alternateTags(pathname)}
 <meta property="og:title" content="${t}">
 <meta property="og:description" content="${d}">
 <meta property="og:image" content="${img}">
-${meta.imageWidth && meta.imageHeight ? `<meta property="og:image:width" content="${meta.imageWidth}">\n<meta property="og:image:height" content="${meta.imageHeight}">\n` : ""}<meta property="og:locale" content="en_US">
+${meta.imageAlt ? `<meta property="og:image:alt" content="${esc(meta.imageAlt)}">
+` : ""}${meta.imageWidth && meta.imageHeight ? `<meta property="og:image:width" content="${meta.imageWidth}">\n<meta property="og:image:height" content="${meta.imageHeight}">\n` : ""}<meta property="og:locale" content="en_US">
 ${article}${article ? "\n" : ""}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${t}">
 <meta name="twitter:description" content="${d}">
 <meta name="twitter:image" content="${img}">
-<script>location.replace(${JSON.stringify(url)});</script>
+${meta.imageAlt ? `<meta name="twitter:image:alt" content="${esc(meta.imageAlt)}">
+` : ""}<script>location.replace(${JSON.stringify(url)});</script>
 </head>
 <body><a href="${u}">${t}</a></body>
 </html>`;

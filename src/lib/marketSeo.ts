@@ -1,4 +1,6 @@
 export const SITE_ORIGIN = "https://koshfinance.com";
+export const SITE_SHARE_IMAGE = `${SITE_ORIGIN}/kosh-share-dawn.jpg`;
+export const SITE_SHARE_IMAGE_ALT = "A vintage Kosh computer and a tiger cub on a Bangladeshi riverbank at dawn.";
 
 export function marketAlternates(path: string): Array<[string, string]> {
   if (["/", "/bd", "/global"].includes(path)) return [
