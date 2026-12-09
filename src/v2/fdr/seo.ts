@@ -45,7 +45,7 @@ import {
 } from "./rates";
 import { FDR_FAQS, FINE_PRINT } from "./facts";
 import { rateCardFor } from "./rateCards";
-import { alternateTags } from "../../lib/marketSeo";
+import { alternateTags, SITE_SHARE_IMAGE } from "../../lib/marketSeo";
 
 const SITE = "https://koshfinance.com";
 
@@ -272,7 +272,7 @@ ${alternateTags(pathname)}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE}${pathname}">
-<meta property="og:image" content="${SITE}/og-image.jpg">
+<meta property="og:image" content="${SITE_SHARE_IMAGE}">
 <meta name="twitter:card" content="summary_large_image">
 ${jsonLd(pathname)}
 </head>
@@ -447,7 +447,7 @@ export function bankFdrDocument(pathname: string): string | null {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE}/bd/fdr-rates/${slug}">
-<meta property="og:image" content="${SITE}/og-image.jpg">
+<meta property="og:image" content="${SITE_SHARE_IMAGE}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="application/ld+json">${JSON.stringify(crumbs)}</script>
 </head>

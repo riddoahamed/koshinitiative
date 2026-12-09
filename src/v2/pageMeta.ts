@@ -1,4 +1,4 @@
-import { VP_LONG } from "./copy";
+const HOME_DESCRIPTION = "Learn how to save and invest in Bangladesh with free lessons, investing games, tools to compare savings options, and practice with real market prices.";
 
 /* ── One description per route, in one place ──────────────────────────────────
 
@@ -35,18 +35,15 @@ export interface PageMeta {
 export const PAGE_META: Record<string, PageMeta> = {
   "/": {
     title: "Learn money and investing, since we were never taught",
-    description: VP_LONG,
+    description: HOME_DESCRIPTION,
   },
   "/global": {
     title: "Kosh Global — money learning for life abroad",
     description: "An education preview for Bangladeshis abroad: ETFs, shares, cross-border money and credit. Country-specific guides are in development; no trading or remittance services are offered.",
   },
   "/bd": {
-    /* Leads on the fact rather than the promise: "98% of Bangladeshis have no
-       investment account" is the half of this sentence a stranger stops for,
-       and it is the same CDBL figure the Problem section cites. */
     title: "Learn money and investing, since we were never taught",
-    description: VP_LONG,
+    description: HOME_DESCRIPTION,
   },
   "/blog": {
     title: "Blog — money in Bangladesh, explained",
