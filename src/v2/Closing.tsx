@@ -222,6 +222,7 @@ export const FootV2 = () => (
           <li><a href="/bd/quiz">What kind of investor am I?</a></li>
           <li><a href="/bd/fdr-rates">FDR rates, every bank</a></li>
           <li><a href="/bd/fdr-rates/faq">FDR questions</a></li>
+          <li><a href="/bd/platforms">Compare platforms</a></li>
           <li><a href="/bd/investkorsi">InvestKorsi ledger</a></li>
           <li><a href="/bd/vote">Kosh Live games</a></li>
           <li><a href="/bd/tv/">Kosh Live TV</a></li>
@@ -351,6 +352,7 @@ const TOOLS_LOOKUP: NavItem[] = [
   /* The real thing, not a section about it: the app's Discover feed is
      browsable as a guest, which is what puts it in this group at all. */
   { label: "Discover investment options", href: appLink("/invest", "nav"), note: "Savings, funds, gold, DSE. Browse as a guest" },
+  { label: "Compare platforms", href: "/bd/platforms", note: "Brokers, banks, fund managers, side by side" },
   { label: "InvestKorsi", href: "/bd/investkorsi", note: "What actually happened to people's money" },
   { label: "Kosh Live", href: "/bd/vote", note: "Run a live room" },
 ];

@@ -21,6 +21,7 @@ const Vote = lazy(() => import("./pages/Vote.tsx"));
 const Start = lazy(() => import("./pages/Start.tsx"));
 const Learn = lazy(() => import("./pages/Learn.tsx"));
 const InvestKorsi = lazy(() => import("./pages/InvestKorsi"));
+const Platforms = lazy(() => import("./pages/Platforms"));
 const Quiz = lazy(() => import("./pages/Quiz.tsx"));
 const Blog = lazy(() => import("./pages/Blog.tsx"));
 const Post = lazy(() => import("./pages/Post.tsx"));
@@ -62,6 +63,7 @@ const App = () => (
           <Route path="/bd/offerings" element={<Offerings />} />
           <Route path="/bd/offerings/:section" element={<Offerings />} />
           <Route path="/bd/investkorsi" element={<InvestKorsi />} />
+          <Route path="/bd/platforms" element={<Platforms />} />
           <Route path="/bd/quiz" element={<Quiz />} />
           <Route path="/bd/investor-type" element={<Quiz />} />
           {/* programmes for schools, campuses, factory floors and offices */}

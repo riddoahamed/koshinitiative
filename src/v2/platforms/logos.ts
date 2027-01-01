@@ -1,0 +1,30 @@
+/** Company marks copied from the app's curated set, by domain. A domain not
+    listed here falls back to PlatformLogo's public lookup. */
+export const LOCAL_LOGOS: Record<string, string> = {
+  "lankabangla.com": "/logos/platforms/lankabangla-com.png",
+  "thecitybank.com": "/logos/platforms/thecitybank-com.png",
+  "idlc.com": "/logos/platforms/idlc-com.png",
+  "ebl.com.bd": "/logos/platforms/ebl-com-bd.png",
+  "calbd.com.bd": "/logos/platforms/calbd-com-bd.png",
+  "mikasecurities.net": "/logos/platforms/mikasecurities-net.png",
+  "shantaholdings.com": "/logos/platforms/shantaholdings-com.png",
+  "bracbank.com": "/logos/platforms/bracbank-com.png",
+  "citybankplc.com": "/logos/platforms/citybankplc-com.png",
+  "dutchbanglabank.com": "/logos/platforms/dutchbanglabank-com.png",
+  "abbl.com": "/logos/platforms/abbl-com.png",
+  "bkash.com": "/logos/platforms/bkash-com.png",
+  "nagad.com.bd": "/logos/platforms/nagad-com-bd.png",
+  "edgeamc.com": "/logos/platforms/edgeamc-com.png",
+  "ekushwml.com": "/logos/platforms/ekushwml-com.png",
+  "cwtamc.com": "/logos/platforms/cwtamc-com.png",
+  "impresscapital.com": "/logos/platforms/impresscapital-com.png",
+  "vipbamc.com": "/logos/platforms/vipbamc-com.png",
+  "shanta-aml.com": "/logos/platforms/shanta-aml-com.png",
+  "ucbasset.com": "/logos/platforms/ucbasset-com.png",
+  "icbamcl.gov.bd": "/logos/platforms/icbamcl-gov-bd.png",
+  "ifarmer.asia": "/logos/platforms/ifarmer-asia.png",
+  "wegro.global": "/logos/platforms/wegro-global.png",
+  "biniyog.io": "/logos/platforms/biniyog-io.png",
+  "briddhi.net": "/logos/platforms/briddhi-net.png",
+  "goldkinen.com": "/logos/platforms/goldkinen-com.png"
+};

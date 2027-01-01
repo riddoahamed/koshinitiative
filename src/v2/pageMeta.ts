@@ -55,6 +55,11 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "Submit a lesson, guide, how-to or answer for the Kosh blog. Everything is reviewed by a human before it goes live.",
   },
+  "/bd/platforms": {
+    title: "Compare brokers, banks and investing platforms in Bangladesh",
+    description:
+      "Look up a stockbroker, bank, fund manager or funding site in Bangladesh, put up to three side by side, read what users reported and what has gone wrong before. No ratings, no recommendations.",
+  },
   "/bd/fdr-rates": {
     title: "FDR rates in Bangladesh — every bank, updated monthly",
     description:
