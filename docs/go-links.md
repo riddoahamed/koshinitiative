@@ -13,5 +13,8 @@ Short links for reels. Each is a 307 redirect (in `vercel.json`) to the app, tag
 | koshfinance.com/go/start | app.koshfinance.com/auth?signup=1 |
 | koshfinance.com/go/fdr | app.koshfinance.com/bank-rates |
 | koshfinance.com/go/scam | app.koshfinance.com/scam-spotter |
+| koshfinance.com/go/iq | app.koshfinance.com/investing-iq |
+
+`koshfinance.com/iq` goes to the same quiz, tagged as a plain short link, for bios and print.
 
 To add one: add a redirect in `vercel.json` with the same UTM pattern, then list it here.

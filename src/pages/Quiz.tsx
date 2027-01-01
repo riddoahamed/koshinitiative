@@ -218,6 +218,16 @@ const Reveal = ({ r, onRestart }: { r: Result; onRestart: () => void }) => {
         {a.next.label} <ArrowRight size={14} strokeWidth={2.4} />
       </a>
 
+      {/* They know their style; the natural next question is how much they know. */}
+      <a className="result__iq" href={appLink("/investing-iq", "quiz-result")}>
+        <img src="/img/iq-bagachu.webp" alt="" width={72} height={72} loading="lazy" />
+        <span>
+          <b>Now find your Investing IQ</b>
+          <small>12 quick questions, about 5 minutes</small>
+        </span>
+        <ArrowRight size={17} strokeWidth={2.4} aria-hidden="true" />
+      </a>
+
       <button className="quiz__back" onClick={onRestart}>
         <RotateCcw size={14} strokeWidth={2.2} /> again
       </button>
