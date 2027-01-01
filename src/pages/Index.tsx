@@ -8,6 +8,7 @@ import { WhyKosh, LearnPaths } from "@/v2/Sell";
 import { FootV2, NavV2 } from "@/v2/Closing";
 import { NumbersBar, Mission, StickyCta } from "@/v2/Refresh";
 import { Funance } from "@/v2/Funance";
+import { IqTeaser } from "@/v2/IqTeaser";
 import { Inside } from "@/v2/Inside";
 import { Tools } from "@/v2/Tools";
 import { Offer } from "@/v2/Offer";
@@ -94,6 +95,7 @@ const Index = ({ path = "/" }: { path?: "/" | "/bd" }) => {
         <HeroMachine />
         <NumbersBar />
         <Problem homepage />
+        <IqTeaser />
         <WhyKosh />
         <LearnPaths />
         <Inside />

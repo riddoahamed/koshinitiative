@@ -218,6 +218,7 @@ export const FootV2 = () => (
         <ul>
           <li><a href="/bd/start">Start here</a></li>
           <li><a href="/learn">Quick lessons</a></li>
+          <li><AppLink to="/investing-iq" from="footer-iq">What&rsquo;s your Investing IQ?</AppLink></li>
           <li><a href="/bd/quiz">What kind of investor am I?</a></li>
           <li><a href="/bd/fdr-rates">FDR rates, every bank</a></li>
           <li><a href="/bd/fdr-rates/faq">FDR questions</a></li>
@@ -341,6 +342,7 @@ interface NavGroup { label: string; href?: string; items: NavItem[]; blurb?: str
 const TOOLS_LEARN: NavItem[] = [
   { label: "Quick lessons", href: "/learn", note: "Two minutes each" },
   { label: "Games & simulators", href: "/bd#funance", note: "Practise with money that isn't real" },
+  { label: "What's your Investing IQ?", href: appLink("/investing-iq", "nav"), note: "12 quick questions, five minutes" },
   { label: "What kind of investor am I?", href: "/bd/quiz", note: "Six questions, sixty seconds" },
 ];
 const TOOLS_LOOKUP: NavItem[] = [

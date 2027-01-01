@@ -46,6 +46,16 @@
       "statusCode": 307
     },
     {
+      "source": "/go/iq",
+      "destination": "https://app.koshfinance.com/investing-iq?utm_source=instagram&utm_medium=reel&utm_campaign=iq",
+      "statusCode": 307
+    },
+    {
+      "source": "/iq",
+      "destination": "https://app.koshfinance.com/investing-iq?utm_source=koshfinance&utm_medium=shortlink&utm_content=iq",
+      "statusCode": 307
+    },
+    {
       "source": "/rsvp",
       "destination": "https://koshfinance.com/bd/rsvp",
       "statusCode": 301
